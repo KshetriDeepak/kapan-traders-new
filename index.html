@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2IpRJxGeifnaDKIWaSxkRsunQa3/AMTg5L1RlStdZY0='; style-src 'unsafe-inline'; connect-src https://docs.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kapan Traders, order ahead</title><meta name="theme-color" content="#084b37">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:light;--g:#0b6e4f;--gd:#084b37;--tint:#e4f1ec;--ink:#13211c;--soft:#54635c;--line:#c9d3ce;--edge:#7d8d85;--bad:#b42318}
+body{margin:0;background:#f1f5f3;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--gd);color:#fff;padding:26px 20px 58px}header>div,main{max-width:540px;margin:auto}
+header b{display:block;font-size:15px;font-weight:600;color:#bfe3d4}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}header p{margin:0;color:#dcefe7}
+main{padding:0 14px 130px;margin-top:-36px}h1:focus{outline:0}
+.card{background:#fff;border-radius:18px;padding:18px 16px;margin:0 0 12px;box-shadow:0 1px 3px #0b2a1f1f;border:0;min-width:0}
+.card h2,legend{font-size:18px;font-weight:700;line-height:1.3;margin:0 0 12px;padding:0}legend{float:left;width:100%}legend+*{clear:both}
+i{font-style:normal;font-weight:500;font-size:15px;color:var(--soft);margin-left:7px;display:inline-block}
+label.f{display:block;font-weight:600;font-size:16px;margin:16px 0 6px}label.f:first-of-type{margin-top:0}
+input,select{width:100%;min-height:50px;font:inherit;padding:11px 13px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:var(--ink);-webkit-text-fill-color:currentColor;caret-color:var(--g)}
+input::placeholder{color:#6b7a73;-webkit-text-fill-color:#6b7a73;opacity:1}
+.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:12px;touch-action:manipulation}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;min-height:74px;cursor:pointer;text-align:center;font-weight:650;line-height:1.25;display:grid;place-content:center;gap:3px}.pick i{margin:0;font-size:14px}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){border-color:var(--g);background:var(--tint);color:var(--gd);box-shadow:inset 0 0 0 1px var(--g)}.pick label:has(:focus-visible){outline:3px solid #17607a;outline-offset:2px}
+#later{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#later label.f{margin:0 0 6px}
+#hours{margin:12px 0 0;font-size:15px;color:var(--soft)}#hours i{display:block;margin:0}
+/* shop: products stand on shelves under the shop's awning */
+#shop header{padding:20px 0 0;background:var(--gd)}#shop header>div{max-width:920px;padding:0 16px}#shop h1{font-size:34px;margin:0 0 2px}#shop header p{font-size:16px}
+#open{display:flex;align-items:center;gap:8px;margin:0 0 10px!important;font-weight:600;font-size:15px!important}#open::before{content:"";width:9px;height:9px;border-radius:50%;background:#5fe0a5}#open.shut::before{background:#ffb454}
+#find{border:0;border-radius:14px;padding-left:46px;background:#fff}#seek{position:relative;margin:16px 0 14px}#seek svg{position:absolute;left:14px;top:14px;pointer-events:none}
+#awning{height:26px;background:radial-gradient(circle at 50% 0,var(--c) 0 19.500px,#0b2a1f26 20px 21px,#0000 22px) 0 0/80px 26px,radial-gradient(circle at 50% 0,#fff 0 19.500px,#0b2a1f26 20px 21px,#0000 22px) 40px 0/80px 26px;--c:#0b6e4f;margin-bottom:-1px}
+#awtop{height:16px;background:repeating-linear-gradient(90deg,#fff 0 20px,#0b6e4f 20px 60px,#fff 60px 80px)}
+#shop main{max-width:920px;margin-top:0}
+#cats{position:sticky;top:0;z-index:5;background:#f1f5f3;display:flex;gap:8px;overflow-x:auto;padding:12px 14px;margin:0 -14px;scrollbar-width:none}#cats::-webkit-scrollbar{display:none}
+#cats button{flex:none;min-height:44px;padding:0 16px;background:#fff;color:var(--ink);border-radius:22px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px}#cats [aria-current]{background:var(--gd);color:#fff;box-shadow:none}
+.shelf{scroll-margin-top:66px;margin:0 0 26px}.shelf h2{font-size:22px;letter-spacing:-.01em;margin:8px 0 12px}
+.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:12px}
+.good{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px #0b2a1f1f;transition:box-shadow .2s}.good.in{box-shadow:0 0 0 2px var(--g)}
+.art{position:relative;height:116px;background:var(--t);display:grid;place-items:end center;border-bottom:7px solid #b98a5a;box-shadow:inset 0 -5px 7px -5px #3a250f66}.art svg{height:104px;width:auto;display:block;overflow:visible}
+.save{position:absolute;left:8px;top:8px;background:#fff;color:#8a3b00;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:700}
+.txt{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1}.txt h3{font-size:16.5px;line-height:1.25;margin:0;text-wrap:balance}.txt h3+span{color:var(--soft);font-size:14.5px;line-height:1.4}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.opts button{flex:1 1 auto;min-width:38px;min-height:40px;padding:0 5px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;border-radius:10px;white-space:nowrap}.opts [aria-pressed=true]{background:var(--tint);color:var(--gd);box-shadow:inset 0 0 0 2px var(--g)}.opts button{position:relative}.opts .has::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--g);border:2px solid #fff}
+.cost{margin:auto 0 0;padding:9px 0 8px;font-size:19px;font-weight:750;font-variant-numeric:tabular-nums}.cost i{margin-left:5px;font-size:14.5px}
+.rem{margin:0 0 9px}.rem button{width:100%;min-height:40px;padding:0;background:none;color:var(--g);font-size:15px;text-align:left}.rem input{min-height:44px;padding:8px 10px;font-size:16px;border-radius:10px;background:#fffbea;border-color:#b8a25a}.line .rem{grid-column:1/-1;margin:-6px 0 0}.line .rem button{padding-left:64px}
+.put{width:100%;min-height:46px;background:var(--tint);color:var(--gd)}.put:active{background:#cfe6dc}
+.qty{display:flex;align-items:center;justify-content:space-between;flex:none;background:var(--g);color:#fff;border-radius:12px}.qty button{width:46px;height:46px;background:none;color:inherit;font-size:24px;line-height:1}.qty output{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.hop>svg{animation:hop .38s cubic-bezier(.3,1.5,.5,1)}@keyframes hop{0%{transform:none}40%{transform:translateY(-13px) rotate(-4deg)}100%{transform:none}}
+#none{background:#fff;border-radius:18px;padding:28px 20px;text-align:center;margin:8px 0}#none p{margin:0 0 14px}#none button{min-height:46px;padding:0 20px;background:var(--tint);color:var(--gd)}
+#basket{transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility .28s}#basket.off{transform:translateY(110%);visibility:hidden}#basket .go{justify-content:space-between;padding:0 18px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#basket .go{position:relative;overflow:hidden}#tally{display:flex;align-items:center;gap:16px}#tally b{font-variant-numeric:tabular-nums}#bag{position:relative;display:grid;margin-top:3px}#many{position:absolute;right:-11px;top:-9px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#ffd257;color:#3a2600;font-size:13.5px;line-height:22px;text-align:center}#amount{font-size:20px}
+/* added to the order: the picture flies into the basket, the bar answers */
+.fly{position:fixed;left:0;top:0;z-index:20;pointer-events:none}.fly svg{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 6px #0b2a1f59)}
+#view.hit{animation:hit .46s cubic-bezier(.3,1.4,.5,1)}#view.hit::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 35%,#ffffff73 50%,#fff0 65%);animation:gleam .6s ease-out both;pointer-events:none}
+#view.hit #bag{animation:swing .5s cubic-bezier(.3,1.4,.5,1)}#view.hit #many{animation:pop .5s cubic-bezier(.3,1.5,.5,1)}#view.hit #bag::before{content:"";position:absolute;left:-6px;top:-6px;width:40px;height:40px;border-radius:50%;border:3px solid #ffd257;animation:ring .6s ease-out both}
+@keyframes hit{0%{transform:none}30%{transform:scale(.97)}65%{transform:scale(1.025)}100%{transform:none}}@keyframes gleam{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes swing{0%{transform:none}30%{transform:translateY(5px) rotate(-9deg)}65%{transform:translateY(-3px) rotate(6deg)}100%{transform:none}}@keyframes pop{0%{transform:none}40%{transform:scale(1.55)}100%{transform:none}}@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2);opacity:0}}
+.tick{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:var(--g);display:grid;place-items:center;animation:tick 1.1s cubic-bezier(.3,1.5,.5,1) both}.art .tick svg{width:18px;height:18px;opacity:1}@keyframes tick{0%{transform:scale(0) rotate(-50deg)}25%,75%{transform:none;opacity:1}100%{transform:scale(.6);opacity:0}}
+.good .qty.new{animation:open .3s cubic-bezier(.3,1.3,.5,1)}@keyframes open{from{transform:scaleX(.55);opacity:.3}to{transform:none;opacity:1}}#basket .go span:last-child{display:flex;align-items:center;gap:6px}
+/* checkout */
+#back{background:none;color:#fff;padding:0;min-height:44px;margin:-10px 0 0;font-size:16px}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #e3e9e6}.line:first-child{border-top:0;padding-top:0}.line .pic{width:52px;height:52px;border-radius:12px;background:var(--t);display:grid;place-items:center}.line svg{height:44px;width:auto}.line b{display:block;line-height:1.25;font-size:16.5px;overflow-wrap:anywhere}.line span{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}.line span+span{display:block;color:var(--ink);font-weight:600}.line .qty{background:var(--tint);color:var(--gd)}.line .qty button{width:44px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:4px;padding-top:12px;font-size:21px;font-weight:750;font-variant-numeric:tabular-nums}.pay{margin:4px 0 0;color:var(--soft);font-size:15px}
+#news{background:#fff3dc;color:#6b3a00;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:600;font-size:15.5px}#news:empty{display:none}
+.out .art svg{opacity:.35}.out .cost{color:var(--soft)}.put:disabled{background:#e9eeeb;color:var(--soft);cursor:default}
+#more{width:100%;min-height:48px;background:#fff;color:var(--g);box-shadow:inset 0 0 0 1.5px #6fa892;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:700px){.goods{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}#shop h1{font-size:42px}}
+#say{color:var(--bad);font-weight:600;font-size:16px;margin:8px 0 14px}#say:empty{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d9e1dd;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:512px;margin:auto;min-height:54px;background:var(--g);color:#fff;font-size:18px;border-radius:14px}.go:active{background:var(--gd)}
+.bar p{max-width:512px;margin:6px auto 0;text-align:center;font-size:14px;color:var(--soft)}
+.plain{width:100%;min-height:50px;background:none;color:var(--g)}
+#num{font:700 24px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.04em;margin:0}#name2{font-weight:700;margin:8px 0 0}#when2,#what,#due{margin:2px 0 0;color:var(--soft)}#what{white-space:pre-line;overflow-wrap:anywhere;color:var(--ink);margin-top:10px;padding-top:10px;border-top:1px solid #dfe6e2}
+#due{color:var(--ink);font-weight:750;font-size:19px;margin-top:8px}#due:empty{display:none}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}li{counter-increment:n;position:relative;padding:3px 0 16px 44px}li:last-child{padding-bottom:0}li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--gd);font-weight:700;display:grid;place-content:center}li i{display:block;margin:0}
+:focus-visible{outline:3px solid #17607a;outline-offset:2px}
+</style></head><body>
+<div id="shop"><header><div><p id="open"></p><h1>Kapan Traders</h1><p>Order now, collect it packed.<br>पहिले नै अर्डर गर्नुहोस्।</p><div id="seek"><input id="find" type="search" placeholder="Search: sugar, चिनी, daal" aria-label="Search items" autocomplete="off" enterkeyhint="search"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#54635c" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9.5" cy="9.5" r="6.5"/><path d="M14.5 14.5l5 5"/></svg></div></div><div id="awtop" style="max-width:none"></div></header><div id="awning" aria-hidden="true"></div>
+<main><nav id="cats" aria-label="Shelves"></nav><div id="shelves"></div><div id="none" hidden><p>We do not have that on the list.<br>यो सामान सूचीमा छैन।</p><button type="button" id="all">Show everything</button></div></main>
+<div id="basket" class="bar off"><button type="button" class="go" id="view"><span id="count" class="sr" aria-live="polite"></span><span id="tally" aria-hidden="true"><span id="bag"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h22l-2.4 11.2a2 2 0 0 1-2 1.6H7.4a2 2 0 0 1-2-1.6zM8.5 11l4-7.5M19.5 11l-4-7.5M10.5 15.5v4M14 15.5v4M17.5 15.5v4"/></svg><b id="many"></b></span><b id="amount"></b></span><span>View order <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button></div></div>
+<div id="f0" hidden><header><div><button type="button" id="back">‹ Back to the shop</button><h1 id="fh" tabindex="-1">Your order</h1><p>Check it, then send it on WhatsApp.<br>हेर्नुहोस् अनि ह्वाट्सएपमा पठाउनुहोस्।</p></div></header>
+<main><form id="f" novalidate>
+<section class="card"><p id="news" role="status"></p><div id="list" role="group" aria-label="Items in your order"></div><div class="sum"><span>Total <i>जम्मा</i></span><span id="total"></span></div><p class="pay">You pay at the shop when you collect.<br>पसलमा सामान लिँदा तिर्नुहोस्।</p><button id="more" type="button">+ Add more items</button></section>
+<fieldset class="card"><legend>When will you come?<i>कहिले आउनुहुन्छ?</i></legend><div class="pick"><label><input type="radio" name="when" value="now" checked>As soon as it is ready<i>तयार हुनेबित्तिकै</i></label><label><input type="radio" name="when" value="later">At a set time<i>समय रोज्ने</i></label></div>
+<div id="later" hidden><div><label class="f" for="day">Day</label><select id="day"></select></div><div><label class="f" for="time">Time</label><select id="time"></select></div></div><p id="hours">Open 6 AM to 10 PM<i>बिहान ६ देखि राति १० सम्म</i></p></fieldset>
+<section class="card"><h2>Your details<i>तपाईंको विवरण</i></h2><label class="f" for="name">Name<i>नाम</i></label><input id="name" autocomplete="name" maxlength="60"><label class="f" for="note">Note, if any<i>थप कुरा</i></label><input id="note" maxlength="150"></section>
+<p id="say" role="alert"></p>
+<div class="bar"><button id="send" class="go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Send order on WhatsApp</button><p>Then press send in WhatsApp</p></div></form></main></div>
+<div id="done" hidden><header><div><b>Kapan Traders</b><h1 id="head" tabindex="-1">Now press send in WhatsApp</h1><p>Your order counts only after you press send.<br>अब ह्वाट्सएपमा पठाउनुहोस्।</p></div></header>
+<main><section class="card"><p id="num"></p><p id="name2"></p><p id="when2"></p><p id="what"></p><p id="due"></p></section>
+<section class="card"><h2>What happens next</h2><ol><li>Press send in WhatsApp<i>ह्वाट्सएपमा पठाउनुहोस्</i></li><li>The shop confirms on WhatsApp. The shop then sends you a QR in the same chat<i>पसलले ह्वाट्सएपमा QR पठाउँछ</i></li><li>Show the QR when you come. It works one time<i>आउँदा त्यही QR देखाउनुहोस्</i></li></ol></section>
+<button id="new" class="plain" type="button">Make a new order</button><div class="bar"><button id="again" class="go" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Open WhatsApp again</button></div></main></div>
+<script>
+"use strict";
+// The shop's WhatsApp number, with country code and digits only, for example 977 followed by the mobile number. Empty = the customer picks the chat.
+let SHOP_WHATSAPP="9779860299902";
+const $=i=>document.getElementById(i),val=n=>document.querySelector(`[name=${n}]:checked`).value,tidy=t=>t.replace(/\s+/g," ").trim(),one=i=>tidy($(i).value);
+
+// Days and times are the shop's (Nepal, UTC+5:45), wherever the phone is
+const NPT=345*60000,npt=ms=>new Date(ms+NPT).toISOString(),clock=t=>{const [h,m]=t.split(":").map(Number);return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`;};
+
+// The price sheet, published to the web as CSV (File > Share > Publish to web). It holds only this list, never the shop's records.
+const PRICES="https://docs.google.com/spreadsheets/d/e/2PACX-1vSzOPd4I0Qp0ymnHmUjEaazbJ0wNqvIffUa0D-J1S0FkY8kxc0Nlu5UrwiO9ihtFpDEM5HqqMc60HLX/pub?gid=1611240013&single=true&output=csv";
+// The same list as a fallback, used until the sheet has loaded and when it cannot be reached. Shelf|Item|Nepali|Size|Price|Available|Search words
+const LIST=`Eggs & milk|Eggs|अण्डा|1 piece|20|Yes|anda phul ful egg crate
+Eggs & milk|Eggs||15 pieces (half crate)|275|Yes|
+Eggs & milk|Eggs||30 pieces (crate)|530|Yes|
+Eggs & milk|Milk|दूध||50|Yes|dudh doodh
+Drinks & tea|Water bottle|पानी||20|Yes|pani paani
+Drinks & tea|Water jar|जार पानी||40|Yes|jar pani paani
+Drinks & tea|Frooti|फ्रुटी||30|Yes|fruiti fruti mango juice
+Drinks & tea|Nescafé|नेसक्याफे||5|Yes|nescafe nescaffee coffee kafi
+Drinks & tea|Tokla tea|टोक्ला चियापत्ती|100 g|65|Yes|chiya patti chiyapati
+Noodles & sweets|Wai Wai|वाइ वाइ||20|Yes|waiwai noodles chau chau chauchau
+Noodles & sweets|Current noodles|करेन्ट|1 piece|10|No|karent chau chau baxa
+Noodles & sweets|Current noodles||3 pieces|50|Yes|
+Noodles & sweets|Current noodles||1 box|220|Yes|
+Noodles & sweets|Center Fruit|सेन्टर फ्रुट|2 pieces|5|Yes|centre chewing gum
+Biscuits|Marigold biscuit|मेरिगोल्ड||10|Yes|marie biscuits
+Biscuits|Puffino biscuit|पफिनो||15|Yes|
+Biscuits|Pot Potato spicy biscuit|पोटेटो बिस्कुट||50|Yes|aalu alu
+Biscuits|Khajurico Coconut Cookies|खजुरिको नरिवल||60|Yes|khajurio nariwal
+Biscuits|Khajurico Pop|खजुरिको पप|1 set|70|Yes|khajurio
+Biscuits|Sugar-free Digestive|सुगर फ्री डाइजेस्टिभ||100|Yes|digestive biscuit
+Kitchen|Sugar|चिनी|1/2 kg|65|Yes|chini cheeni
+Kitchen|Sugar||1 kg|130|Yes|
+Kitchen|Cooking oil|तेल|500 ml|165|Yes|tel
+Kitchen|Cooking oil||1 litre|290|Yes|
+Kitchen|Flour|आटा||200|Yes|aata atta pitho
+Kitchen|Black lentils|कालो दाल||220|Yes|kalo daal dal mas
+Kitchen|Red lentils|रातो दाल||150|Yes|rato daal dal musuro
+Kitchen|Black-eyed beans|बोडी||90|Yes|bodi
+Kitchen|Chickpeas|चना||160|Yes|chana
+Home & care|Dove shampoo|डभ स्याम्पू|3 pieces|10|Yes|shampoo
+Home & care|Dabur Vatika shampoo|डाबर भाटिका|2 pieces|5|Yes|darbar
+Home & care|Sunsilk shampoo|सनसिल्क|2 pieces|5|Yes|
+Home & care|Navaratna shampoo|नवरत्न|2 pieces|5|Yes|navratna
+Home & care|Top Herbs|टप हर्ब्स|57 g|30|Yes|herbal herb
+Home & care|Top Herbs||200 g|100|Yes|
+Home & care|Face mask|मास्क||10|Yes|
+Home & care|Lighter|लाइटर||50|Yes|laiter`.split("\n").map(l=>l.split("|"));
+const LOOK={"eggs & milk":["अण्डा र दूध","#fdeecb"],"drinks & tea":["पानी र चिया","#d8ebf5"],"noodles & sweets":["चाउचाउ र मिठाई","#fbdcd2"],"biscuits":["बिस्कुट","#f4e2cb"],"kitchen":["भान्सा","#e3ecd2"],"home & care":["घर र हेरचाह","#e6def2"]},TINTS=["#d9ece6","#fbe3d0","#dfe6f6","#f3e0ea"];
+const ART={"eggs":n=>eggs(n),
+ "milk":()=>pouch("#2f6fb5","MILK"),
+ "water bottle":()=>bottle("#9fd3ee","#1f6fa8",1),
+ "water jar":()=>jar(),
+ "frooti":()=>carton("#f3a312","Frooti"),
+ "nescafé":()=>strip("#7a2f22","CAFÉ",1),
+ "tokla tea":()=>pack("#8c1f28","TOKLA",50,60),
+ "wai wai":()=>pack("#c8371f","WAI WAI",74,50),
+ "current noodles":n=>n>1?box("#1d1d24","CURRENT"):pack("#1d1d24","CURRENT",74,50),
+ "center fruit":()=>gum(),
+ "marigold biscuit":()=>roll("#d9971c","MARIGOLD"),
+ "puffino biscuit":()=>roll("#6a3fa0","PUFFINO"),
+ "pot potato spicy biscuit":()=>pack("#d1481f","POTATO",62,56),
+ "khajurico coconut cookies":()=>pack("#1f8a70","COCONUT",66,54),
+ "khajurico pop":()=>pack("#c43c74","POP",60,58),
+ "sugar-free digestive":()=>roll("#3d6b35","DIGESTIVE"),
+ "sugar":n=>bowl("#fdfdfb","#d6dcdd",n?1:.8),
+ "cooking oil":n=>bottle("#f2b91d","#c23a22",n?1.08:.86),
+ "flour":()=>sack("#e9d5ae","AATA"),
+ "black lentils":()=>bowl("#33302f","#5b5552",1),
+ "red lentils":()=>bowl("#ee7a3c","#f8a673",1),
+ "black-eyed beans":()=>bowl("#ecd9b4","#54423a",1),
+ "chickpeas":()=>bowl("#b9783e","#8d5526",1),
+ "dove shampoo":()=>strip("#2a62a8","DOVE",3),
+ "dabur vatika shampoo":()=>strip("#2d8a3e","VATIKA",2),
+ "sunsilk shampoo":()=>strip("#d23b86","SUNSILK",2),
+ "navaratna shampoo":()=>strip("#c23a22","NAVARATNA",2),
+ "top herbs":n=>pack("#2f7a4b","HERBS",n?62:46,n?60:46),
+ "face mask":()=>mask(),
+ "lighter":()=>lighter()};
+
+// Pictures are drawn here, so the page stays small and opens fast on a slow connection. They are not the makers' logos
+const svg=x=>`<svg viewBox="0 0 100 84" aria-hidden="true">${x}</svg>`,word=(t,x,y,w,c,m=13)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="${Math.min(m,w*1.32/t.length).toFixed(1)}" fill="${c}">${t}</text>`,
+ shine=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="#fff" opacity=".28"/>`;
+const HUES={red:"#c8371f",orange:"#e07a1c",yellow:"#d9a514",green:"#2f7a4b",blue:"#2f6fb5",purple:"#6a3fa0",pink:"#c43c74",brown:"#7a4a2a",black:"#2b2b33",white:"#8fa3ad"};
+// Any item can use one of these with a colour; the label is the item's first word, letters and digits only
+const KINDS={"packet":(c,t)=>pack(c,t,64,56),"noodles":(c,t)=>pack(c,t,74,50),"biscuits":(c,t)=>roll(c,t),"bottle":c=>bottle(c,"#33434a",1),"jar":(c,t)=>can(c,t),"tube":(c,t)=>tube(c,t),"juice box":(c,t)=>carton(c,t),"milk pouch":(c,t)=>pouch(c,t),"sachets":(c,t)=>strip(c,t,2),"bowl":c=>bowl(c,"#ffffff66",1),"sack":(c,t)=>sack("#e9d5ae",t),"box":(c,t)=>box(c,t),"sweets":()=>gum(),"fruit":c=>fruit(c),"vegetable":c=>leafy(c),"soap":(c,t)=>soap(c,t),"eggs":()=>eggs(1)};
+const drawing=(en,kind,colour)=>{const k=kind.toLowerCase(),t=((en.match(/[\p{L}\p{M}\p{N}]+/u)||[""])[0].slice(0,9)||"ITEM").toUpperCase(),any=Object.values(HUES),c=HUES[colour.toLowerCase()]||any[[...en].reduce((a,x)=>a+x.codePointAt(0),0)%7];return Object.hasOwn(KINDS,k)?()=>KINDS[k](c,t):ART[en.toLowerCase()]||(()=>KINDS.packet(c,t));};
+const pack=(c,t,w,h)=>{const x=50-w/2,y=84-h;return svg(`<path d="M${x} ${y+3}H${x+w}M${x} 81H${x+w}" stroke="${c}" stroke-width="6" stroke-dasharray="3 1"/><path d="M${x} ${y+5}Q${x+3} ${84-h/2} ${x} 79H${x+w}Q${x+w-3} ${84-h/2} ${x+w} ${y+5}Z" fill="${c}"/><path d="M${x+w*.62} ${y+5}h${w*.16}L${x+w*.5} 79h${-w*.16}Z" fill="#fff" opacity=".16"/><rect x="${x+5}" y="${84-h/2-9}" width="${w-10}" height="18" rx="9" fill="#fff"/>${word(t,50,84-h/2+4.5,w-16,c)}`);};
+const roll=(c,t)=>svg(`<path d="M8 50l-6-7v36l6-7zM92 50l6-7v36l-6-7z" fill="${c}"/><rect x="8" y="42" width="84" height="40" rx="7" fill="${c}"/><rect x="8" y="47" width="84" height="6" fill="#fff" opacity=".22"/><circle cx="26" cy="63" r="12" fill="#e2a95c" stroke="#b97a34" stroke-width="1.5"/><path d="M22 60h.1M28 59h.1M25 66h.1M31 65h.1" stroke="#8f5a22" stroke-width="2.4" stroke-linecap="round"/>${word(t,64,68,44,"#fff",12)}`);
+const pouch=(c,t)=>svg(`<path d="M28 14H72L76 80Q50 88 24 80Z" fill="#fff" stroke="#c3d2dd"/><path d="M27 38Q50 30 73 38L75 66Q50 74 25 66Z" fill="${c}"/><path d="M28 14H72V20H28Z" fill="#dbe7ef"/>${word(t,50,57,40,"#fff",14)}`);
+const bottle=(c,k,z)=>svg(`<g transform="translate(50 83) scale(${z}) translate(-50 -83)"><rect x="42" y="5" width="16" height="9" rx="2" fill="${k}"/><path d="M43 14H57V21Q69 26 69 37V77Q69 83 63 83H37Q31 83 31 77V37Q31 26 43 21Z" fill="${c}"/><rect x="31" y="43" width="38" height="21" fill="#fff"/><path d="M50 47q6 7 0 13q-6-6 0-13" fill="${k}"/>${shine(35,32,4,46)}</g>`);
+const jar=()=>svg(`<rect x="42" y="4" width="16" height="9" rx="2" fill="#1f6fa8"/><path d="M42 13H58V18Q76 20 76 32V76Q76 83 69 83H31Q24 83 24 76V32Q24 20 42 18Z" fill="#8cc8ea"/><path d="M24 40H76M24 54H76M24 68H76" stroke="#5aa5d1" stroke-width="3"/><path d="M76 34q9 0 9 10v10q0 9-9 9" fill="none" stroke="#5aa5d1" stroke-width="5"/>${shine(30,28,5,48)}`);
+const carton=(c,t)=>svg(`<path d="M58 4L52 24" stroke="#e8483b" stroke-width="3.5" stroke-linecap="round"/><path d="M30 24H66V83H30Z" fill="${c}"/><path d="M66 24L76 19V78L66 83Z" fill="${c}"/><path d="M66 24L76 19V78L66 83Z" opacity=".25"/><path d="M30 24L40 19H76L66 24Z" fill="${c}"/><path d="M30 24L40 19H76L66 24Z" fill="#fff" opacity=".45"/><circle cx="48" cy="66" r="9" fill="#ffdf6b"/><path d="M48 57q5-7 10-5q-3 6-10 5" fill="#3b8a3a"/>${word(t,48,46,32,"#fff",12)}`);
+const strip=(c,t,n)=>svg([...Array(n).keys()].map(k=>{const w=n===1?42:28,x=50-n*(w+2)/2+k*(w+2)+1;return `<path d="M${x} 26H${x+w}M${x} 81H${x+w}" stroke="${c}" stroke-width="5" stroke-dasharray="2.5 1"/><rect x="${x}" y="28" width="${w}" height="51" fill="${c}"/><rect x="${x}" y="45" width="${w}" height="17" fill="#fff"/>${word(t,x+w/2,57,w-3,c,12)}${shine(x+3,31,3,11)}`;}).join(""));
+const bowl=(c,d,z)=>svg(`<g transform="translate(50 84) scale(${z}) translate(-50 -84)"><path d="M17 50Q32 20 50 20T83 50Z" fill="${c}"/>${[[50,27],[41,32],[59,32],[33,38],[50,37],[67,38],[26,46],[42,45],[58,45],[74,46]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="2.2" fill="${d}"/>`).join("")}<path d="M10 49H90Q87 83 62 83H38Q13 83 10 49Z" fill="#aebbc2"/><rect x="8" y="46" width="84" height="6" rx="3" fill="#d6dfe3"/><path d="M20 57Q23 74 36 78" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".6"/></g>`);
+const sack=(c,t)=>svg(`<path d="M34 14Q50 20 66 14L62 26Q82 44 78 74Q77 83 68 83H32Q23 83 22 74Q18 44 38 26Z" fill="${c}"/><path d="M36 26Q50 31 64 26" stroke="#a5814b" stroke-width="3.5" fill="none"/><path d="M50 40v22M50 46q-7 0-8-7q7 0 8 7q1-7 8-7q-1 7-8 7M50 56q-7 0-8-7q7 0 8 7q1-7 8-7q-1 7-8 7" fill="#c79a4e" stroke="#a5814b" stroke-width="1"/>${word(t,50,76,34,"#6f5224",12)}`);
+const box=(c,t)=>svg(`<path d="M12 34H76V83H12Z" fill="${c}"/><path d="M76 34L90 24V73L76 83Z" fill="#000"/><path d="M12 34L26 24H90L76 34Z" fill="#4a4a57"/><rect x="18" y="48" width="52" height="18" rx="9" fill="#fff"/>${word(t,44,61.5,46,c)}`);
+const egg1=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0-15C8-15 12-3 12 4A12 11 0 0 1-12 4C-12-3-8-15 0-15Z" fill="#f3d3b0" stroke="#d9ab7c"/><ellipse cx="-4" cy="-3" rx="2.5" ry="5" fill="#fff" opacity=".6"/></g>`;
+const eggs=n=>{if(!n)return svg(egg1(50,55,1.9));const rows=n>1?3:2,o=[];for(let r=0;r<rows;r++)for(let k=0;k<5;k++)o.push(egg1(18+k*16+(r%2?1.5:0),(n>1?38:47)+r*12,.72));return svg(o.join("")+`<path d="M4 66H96L90 83H10Z" fill="#8b9a8f"/><path d="M12 66q6 9 12 0q7 9 13 0q7 9 13 0q7 9 13 0q7 9 13 0q6 9 12 0" fill="#75857a"/>`);};
+const gum=()=>svg([["#e8483b",30],["#f3a312",68]].map(([c,x])=>`<path d="M${x-15} 58l-9-8v26l9-8zM${x+15} 58l9-8v26l-9-8z" fill="${c}" opacity=".7"/><circle cx="${x}" cy="63" r="18" fill="${c}"/><circle cx="${x-5}" cy="56" r="5" fill="#fff" opacity=".45"/>`).join(""));
+const can=(c,t)=>svg(`<rect x="28" y="20" width="44" height="12" rx="3" fill="#5d686e"/><path d="M30 32H70Q75 36 75 42V77Q75 83 69 83H31Q25 83 25 77V42Q25 36 30 32Z" fill="${c}"/><rect x="25" y="46" width="50" height="22" fill="#fff"/>${word(t,50,61,46,c)}${shine(30,38,4,40)}`);
+const tube=(c,t)=>svg(`<rect x="84" y="57" width="13" height="20" rx="3" fill="#8fa3ad"/><path d="M4 50H12L76 52Q86 58 86 67T76 82L12 84H4Z" fill="${c}"/><path d="M4 50H11V84H4Z" fill="#fff" opacity=".45"/><rect x="18" y="58" width="58" height="18" rx="9" fill="#fff"/>${word(t,47,71.5,52,c)}`);
+const fruit=c=>svg(`<path d="M50 34C42 26 22 29 22 52C22 72 36 84 44 83Q50 81 56 83C64 84 78 72 78 52C78 29 58 26 50 34Z" fill="${c}"/><path d="M50 34Q49 24 54 17" fill="none" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><path d="M54 25Q62 13 76 18Q70 30 54 25Z" fill="#4d9a43"/><ellipse cx="35" cy="49" rx="5" ry="9" fill="#fff" opacity=".35"/>`);
+const leafy=c=>svg(`<path d="M44 83Q46 62 40 50M50 83V46M56 83Q54 62 62 50" fill="none" stroke="#a9c98b" stroke-width="7" stroke-linecap="round"/><path d="M50 52Q34 32 50 8Q66 32 50 52Z" fill="${c}"/><path d="M42 56Q18 54 16 28Q42 30 42 56ZM58 56Q82 54 84 28Q58 30 58 56Z" fill="${c}" opacity=".85"/><rect x="38" y="64" width="24" height="7" rx="3" fill="#c23a22"/>`);
+const soap=(c,t)=>svg(`<rect x="12" y="44" width="76" height="39" rx="11" fill="${c}"/><rect x="21" y="53" width="58" height="20" rx="10" fill="#fff" opacity=".92"/>${word(t,50,67.5,50,c)}<circle cx="74" cy="34" r="7" fill="#fff" stroke="#b9d3e2" stroke-width="2"/><circle cx="86" cy="25" r="4" fill="#fff" stroke="#b9d3e2" stroke-width="2"/>`);
+const mask=()=>svg(`<path d="M20 44Q4 44 6 58T22 70M80 44Q96 44 94 58T78 70" fill="none" stroke="#7d93a3" stroke-width="3"/><path d="M20 38Q50 26 80 38V66Q66 82 50 82T20 66Z" fill="#7fc0dd"/><path d="M22 48Q50 40 78 48M22 57Q50 52 78 57M24 66Q50 66 76 66" fill="none" stroke="#549fc0" stroke-width="2.2"/>`);
+const lighter=()=>svg(`<path d="M50 22c7-8 0-13 1-19c-9 6-11 13-5 19z" fill="#f59a1b"/><rect x="38" y="24" width="24" height="13" rx="2" fill="#a9b4ba"/><circle cx="44" cy="29" r="5" fill="#5d686e"/><rect x="36" y="37" width="28" height="46" rx="4" fill="#d23b2f"/>${shine(41,42,4,34)}`);
+
+const rs=n=>"Rs "+n.toLocaleString("en-IN"),MOST=50;
+// Rows become shelves of goods. Rows that make no sense are left out; Available = No means sold out
+const digits=t=>t.replace(/[०-९]/g,c=>c.charCodeAt(0)-0x966),text=(t,n)=>String(t||"").replace(/[\s|]+/g," ").trim().slice(0,n);
+function measure(z){const m=/^(\d+)\/(\d+)\s*(\D.*)?$|^(\d+(?:\.\d+)?)\s*(\D.*)?$/.exec(z);if(!m)return null;let v=m[1]?m[1]/m[2]:+m[4],u=(m[3]||m[5]||"").replace(/\(.*/,"").trim().toLowerCase();for(const [w,to,k] of [[/^(kg|kilo|kilos)$/,"g",1e3],[/^(g|gm|gram|grams)$/,"g",1],[/^(l|litre|litres|liter|liters|ltr)$/,"ml",1e3],[/^ml$/,"ml",1],[/^(piece|pieces|pc|pcs)$/,"pc",1]])if(w.test(u))return {v:v*k,u:to};return null;}
+function stock(rows){const shelves=new Map(),goods=new Map();for(const x of rows.slice(0,400)){const shelf=text(x[0],30)||"More",en=text(x[1],45),size=text(x[3],24),price=Math.round(+digits(text(x[4],14)).replace(/^\s*(rs|npr|रु)\.?\s*|[\s,]|\/-$/gi,""));if(!en||!(price>0&&price<1e5)||/^(name|note|when|items|phone|total)\b/i.test(en))continue;
+  const id=en.toLowerCase();let g=goods.get(id);if(!g){if(goods.size>=200)continue;goods.set(id,g={id,en,ne:"",also:"",sizes:[],art:null,kind:"",hue:"",t:""});const k=shelf.toLowerCase();if(!shelves.has(k))shelves.set(k,{en:shelf,list:[]});shelves.get(k).list.push(g);}
+  g.ne=g.ne||text(x[2],45);g.also+=" "+text(x[6],80);g.kind=g.kind||text(x[7],20);g.hue=g.hue||text(x[8],12);if(!g.sizes.some(z=>z.size===size))g.sizes.push({size,price,on:!/^(no|n|false|0|sold ?out|छैन)$/i.test(text(x[5],12)),n:g.sizes.length});}
+ let k=0;for(const [name,s] of shelves){const l=LOOK[name]||["",TINTS[k++%4]];s.ne=l[0];s.t=l[1];for(const g of s.list){g.t=s.t;g.art=drawing(g.en,g.kind,g.hue);g.find=`${g.en} ${g.ne} ${g.also}`.toLowerCase();
+   const one=measure(g.sizes[0].size);for(const z of g.sizes){const m=measure(z.size);if(one&&m&&m.u===one.u&&m.v>one.v){const full=g.sizes[0].price*m.v/one.v,save=Math.round(full-z.price);if(save>=full*.05)z.save=save;}}
+   g.out=!g.sizes.some(z=>z.on);if(!g.out)g.sizes=g.sizes.filter(z=>z.on);else g.sizes=g.sizes.slice(0,1);}}
+ return {shelves:[...shelves.values()],goods};}
+let SHOP=stock(LIST),GOODS=SHOP.goods,raw=JSON.stringify(LIST),cart=new Map(),notes=new Map();   // notes: what the customer wrote about an item, under the same key. The basket: "eggs|30 pieces (crate)" and how many
+const key4=(g,z)=>g.id+"|"+z.size,part=k=>{const [id,size]=k.split("|"),g=GOODS.get(id),z=g&&!g.out&&g.sizes.find(z=>z.size===size);return z?{g,n:z.n,price:z.price,size:z.size,label:g.en+(z.size?` (${z.size.replace(/\s*\((.*)\)/,", $1")})`:"")}:null;};
+const lines=()=>[...cart].map(([k,q])=>({k,q,...part(k)})),sum=()=>lines().reduce((t,l)=>t+l.q*l.price,0),said=k=>text(notes.get(k),60),order=()=>lines().map(l=>`${l.q} x ${l.label}${said(l.k)?" - "+said(l.k):""}`).join("\n");
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;if(t==="button")e.type="button";return e;};
+const save=()=>{try{localStorage.setItem("basket",JSON.stringify([...cart].map(([k,q])=>[k,q,said(k)])));}catch(e){}};
+// A comment on one item, such as "green packet". A button until it is wanted, then a box that stays while it has words
+function remark(d,k,label,enter){const now=k+"\n"+said(k);if(d.now===now||d.contains(document.activeElement)&&d.k===k)return;d.now=now;d.k=k;d.textContent="";
+ const box=()=>{const i=el("input");i.maxLength=60;i.value=said(k);i.enterKeyHint="done";i.autocomplete="off";i.setAttribute("aria-label","Comment for "+label);
+   i.oninput=e=>{e.stopPropagation();clear();notes.set(k,i.value);d.now=k+"\n"+said(k);save();};i.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();i.blur();enter?.();}};
+   i.onblur=()=>{if(!said(k)){notes.delete(k);d.now="";remark(d,k,label,enter);}};d.textContent="";d.append(i);return i;};
+ if(said(k))return box();const b=el("button","","+ Add a comment");b.setAttribute("aria-label","Add a comment for "+label);b.onclick=()=>box().focus();d.append(b);}
+function put(k,by,later){const was=cart.get(k)||0,q=Math.min(MOST,(cart.get(k)||0)+by);q>0?cart.set(k,q):cart.delete(k);save();holding=!!later&&q>was;paint();holding=false;return q>was;}
+function stepper(k,name,added){const d=el("div","qty"),o=el("output"),b=[["−","Fewer: ",-1],["+","More: ",1]].map(([t,w,by])=>{const e=el("button","",t);e.setAttribute("aria-label",w+name);e.onclick=()=>{put(k,by,added&&by>0);if(added&&by>0)added();};return e;});d.append(b[0],o,b[1]);d.show=()=>{o.value=cart.get(k)||0;b[1].disabled=o.value>=MOST;};d.show();return d;}
+// The numbers on the bar change when the picture lands in the basket, and count up to the new total
+let holding=false,shown=0,counting=0;const calm=matchMedia("(prefers-reduced-motion:reduce)");
+function tally(){const to=sum(),n=[...cart.values()].reduce((a,b)=>a+b,0),from=shown,t0=performance.now();if(n)$("many").textContent=n;cancelAnimationFrame(counting);const end=()=>{shown=to;$("amount").textContent=rs(to);};if(calm.matches||document.hidden||!n||from===to)return end();
+ const step=t=>{const u=Math.min(1,(t-t0)/380),v=1-(1-u)**3;shown=Math.round(from+(to-from)*Math.max(0,v));$("amount").textContent=rs(shown);if(u<1)counting=requestAnimationFrame(step);else end();};counting=requestAnimationFrame(step);}
+function again(e,c){e.classList.remove(c);void e.offsetWidth;e.classList.add(c);}
+function added(art){try{if(navigator.userActivation?.isActive)navigator.vibrate?.(12);}catch(e){}
+ const land=()=>{tally();if(!calm.matches)again($("view"),"hit");};if(calm.matches||document.hidden)return land();
+ art.querySelector(".tick")?.remove();const k=el("span","tick");k.innerHTML='<svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.7 3.7L14.5 5.5"/></svg>';art.append(k);setTimeout(()=>k.remove(),1100);again(art,"hop");
+ // from the picture to where the basket stands once the bar is up
+ const pic=art.querySelector("svg"),a=pic.getBoundingClientRect(),g=$("bag").getBoundingClientRect(),bar=$("basket").getBoundingClientRect(),x=g.left+g.width/2,y=g.top+g.height/2-(bar.top-(innerHeight-bar.height)),w=a.width,h=a.height,dx=x-(a.left+w/2),dy=y-(a.top+h/2),up=Math.max(46,Math.min(120,-dy*.2+90));
+ while(document.querySelectorAll(".fly").length>5)document.querySelector(".fly").remove();
+ const f=el("div","fly");f.style.width=w+"px";f.style.height=h+"px";f.append(pic.cloneNode(true));document.body.append(f);
+ const steps=Array.from({length:13},(_,i)=>{const u=i/12,at=u*u*(3-2*u),lift=-up*4*u*(1-u)*(1-u*.35);return {transform:`translate(${(a.left+dx*at).toFixed(1)}px,${(a.top+dy*u*u+lift).toFixed(1)}px) rotate(${(dx<0?-1:1)*Math.round(u*26)}deg) scale(${(u<.2?1+u*.6:1.12-(u-.2)*1.05).toFixed(3)})`,opacity:u>.93?.35:1};});
+ f.animate(steps,{duration:640,easing:"linear",fill:"both"});setTimeout(()=>{f.remove();land();},620);}
+let cards=[],near=null;const picked=new Map(),short=z=>(/^(\d+) (?:pieces?|pcs?)\b/i.exec(z)||[])[1]||z.replace(/^1\/2/,"½").replace(/\s*\(.*\)/,"");
+function build(){cards=[];$("shelves").textContent=$("cats").textContent="";near=null;
+ for(const f of SHOP.shelves){const s=el("section","shelf"),h=el("h2","",f.en),grid=el("div","goods"),chip=el("button","",f.en);if(f.ne)h.append(el("i","",f.ne));s.append(h,grid);s.style.setProperty("--t",f.t);$("shelves").append(s);$("cats").append(chip);s.chip=chip;
+  chip.onclick=()=>{$("find").value="";look();s.scrollIntoView({behavior:"smooth"});};
+  for(const g of f.list){const c=el("article","good"+(g.out?" out":"")),art=el("div","art"),save=el("span","save"),x=el("div","txt"),cost=el("p","cost"),act=el("div"),rem=el("div","rem"),opts=el("div","opts");x.append(el("h3","",g.en),el("span","",g.ne));c.append(art,x);
+   const now=()=>g.sizes.find(z=>z.size===picked.get(g.id))||g.sizes[0],draw=()=>{const z=now();art.innerHTML=g.art(z.n);if(g.out||z.save){save.textContent=g.out?"Sold out":"Save "+rs(z.save);art.append(save);}cost.textContent=rs(z.price);if(g.sizes.length===1&&z.size)cost.append(el("i","",z.size));act.key="";};
+   if(g.sizes.length>1){opts.setAttribute("role","group");opts.setAttribute("aria-label","Size of "+g.en);for(const z of g.sizes){const b=el("button","",short(z.size)||"1");b.size=z;b.onclick=()=>{picked.set(g.id,z.size);draw();c.paint();};opts.append(b);}x.append(opts);}
+   x.append(cost,rem,act);
+   c.paint=()=>{const z=now(),k=key4(g,z),q=cart.get(k)||0,want=k+(q?"+":"");for(const b of opts.children){const n=cart.get(key4(g,b.size))||0;b.setAttribute("aria-pressed",b.size===z);b.classList.toggle("has",!!n);b.setAttribute("aria-label",b.size.size+(n?`, ${n} in your order`:""));}c.classList.toggle("in",!g.out&&g.sizes.some(z=>cart.has(key4(g,z))));
+    if(act.key!==want){const had=act.contains(document.activeElement);act.key=want;act.textContent="";if(g.out){const b=el("button","put","Sold out");b.disabled=true;act.append(b);}else if(q){const d=stepper(k,part(k).label,()=>added(art));if(holding)d.classList.add("new");act.append(d);}else{const b=el("button","put","Add");b.setAttribute("aria-label","Add "+part(k).label);b.onclick=()=>{put(k,1,true);added(art);};act.append(b);}if(had)act.querySelector("button:last-of-type").focus({preventScroll:true});}
+    if(q)act.firstChild.show();if(!g.out)remark(rem,k,part(k).label,()=>{if(!cart.has(k))act.querySelector(".put").click();});};
+   draw();c.good=g;cards.push(c);grid.append(c);}}
+ look();}
+// Takes a new list. Whatever is no longer sold leaves the basket, and the customer is told
+function restock(rows){const next=stock(rows),now=JSON.stringify(rows);if(!next.goods.size)return false;if(now===raw)return true;const before=lines();raw=now;SHOP=next;GOODS=next.goods;const gone=[],moved=[];
+ for(const l of before){const x=part(l.k);if(!x){cart.delete(l.k);notes.delete(l.k);gone.push(l.label);}else if(x.price!==l.price)moved.push(`${l.label} is now ${rs(x.price)}`);}
+ if(gone.length||moved.length)$("news").textContent=[...(gone.length?["Sold out, so taken off your order: "+gone.join(", ")]:[]),...moved].join(". ")+".";
+ const y=scrollY;build();paint();if(page()==="shop")scrollTo({top:y,behavior:"instant"});spy();return true;}
+// CSV with quotes, columns found by their headings
+function csv(t){const o=[[""]];let q=false;for(let i=0;i<t.length;i++){const c=t[i],r=o[o.length-1];if(q){if(c!=='"')r[r.length-1]+=c;else if(t[i+1]==='"'){r[r.length-1]+='"';i++;}else q=false;}else if(c==='"')q=true;else if(c===",")r.push("");else if(c==="\n")o.push([""]);else if(c!=="\r")r[r.length-1]+=c;}
+ const at=o.findIndex(r=>r.some(c=>/^\s*item/i.test(c))&&r.some(c=>/^\s*price/i.test(c)));if(at<0)return [];const col=[/^\s*shelf/i,/^\s*item/i,/^\s*nepali/i,/^\s*size/i,/^\s*price/i,/^\s*available/i,/^\s*search/i,/^\s*picture/i,/^\s*colou?r/i].map(w=>o[at].findIndex(c=>w.test(c)));return o.slice(at+1).map(r=>col.map(k=>k<0?"":(r[k]||"").trim())).filter(r=>r[1]);}
+let asked=0;
+async function refresh(){if(!PRICES||Date.now()-asked<6e4)return;asked=Date.now();const stop=new AbortController(),t=setTimeout(()=>stop.abort(),9e3);
+ try{const a=await fetch(PRICES,{signal:stop.signal,credentials:"omit",cache:"no-store"});if(!a.ok)throw 0;const rows=csv(await a.text());while(document.activeElement?.closest?.(".rem")&&document.activeElement.tagName==="INPUT")await new Promise(r=>document.addEventListener("focusout",()=>setTimeout(r,50),{once:true}));   // never while a comment is being typed
+  if(restock(rows))localStorage.setItem("prices",JSON.stringify({rows,at:Date.now()}));}catch(e){asked=Date.now()-5e4;}finally{clearTimeout(t);}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
+function paint(){cards.forEach(c=>c.paint());const l=lines(),n=l.reduce((t,x)=>t+x.q,0);$("basket").classList.toggle("off",!n);if(n)$("count").textContent=`${n} ${n===1?"item":"items"} · ${rs(sum())}`;if(!holding)tally();$("total").textContent=rs(sum());
+ const at=$("list").contains(document.activeElement)&&document.activeElement.getAttribute("aria-label");$("list").textContent="";for(const x of l){const d=el("div","line"),p=el("div","pic"),t=el("div");p.innerHTML=x.g.art(x.n);p.style.setProperty("--t",x.g.t);t.append(el("b","",x.g.en),el("span","",x.size||x.g.ne),el("span","",rs(x.q*x.price)));const m=el("div","rem");remark(m,x.k,x.label);d.append(p,t,stepper(x.k,x.label),m);$("list").append(d);}
+ if(at){const b=[...$("list").querySelectorAll("button")];(b.find(e=>e.getAttribute("aria-label")===at)||b[0]||$("more")).focus({preventScroll:true});}
+ if(!n&&page()==="bill")go("shop",true);}
+function look(){const w=$("find").value.toLowerCase().trim().split(/\s+/).filter(Boolean);cards.forEach(c=>c.hidden=!w.every(t=>c.good.find.includes(t)));let any=false;document.querySelectorAll(".shelf").forEach(s=>{const on=[...s.querySelectorAll(".good")].some(c=>!c.hidden);s.hidden=!on;any=any||on;});$("none").hidden=any;$("cats").hidden=!!w.length;}
+$("find").oninput=look;$("find").onkeydown=e=>{if(e.key==="Enter")e.target.blur();};$("all").onclick=()=>{$("find").value="";look();};
+const spy=()=>{const s=[...document.querySelectorAll(".shelf")].filter(x=>x.getBoundingClientRect().top<140).pop()||document.querySelector(".shelf:not([hidden])");if(!s||s===near||$("shop").hidden)return;near=s;for(const b of $("cats").children)b.removeAttribute("aria-current");s.chip.setAttribute("aria-current","true");$("cats").scrollTo({left:s.chip.offsetLeft-$("cats").clientWidth/2+s.chip.offsetWidth/2,behavior:"smooth"});};addEventListener("scroll",spy,{passive:true});
+// Three pages in one: the shop, the order, and what happens next. The phone's Back button goes from the order to the shop
+const page=()=>!$("done").hidden?"done":!$("f0").hidden?"bill":"shop";let shelfAt=0;
+function view(p){document.querySelectorAll(".fly").forEach(f=>f.remove());if(page()==="shop")shelfAt=scrollY;$("shop").hidden=p!=="shop";$("f0").hidden=p!=="bill";$("done").hidden=p!=="done";scrollTo({top:p==="shop"?shelfAt:0,behavior:"instant"});if(p==="bill")$("fh").focus({preventScroll:true});}
+function go(p,back){if(back&&history.state==="bill")history.back();else{if(p==="bill")history.pushState("bill","");view(p);}}
+history.scrollRestoration="manual";addEventListener("popstate",()=>{if(page()==="done")return;view(history.state==="bill"&&cart.size?"bill":"shop");});
+$("view").onclick=()=>{refresh();go("bill");};$("back").onclick=$("more").onclick=()=>go("shop",true);
+const status=()=>{const h=+npt(Date.now()).slice(11,13),on=h>=OPEN&&h<CLOSE;$("open").className=on?"":"shut";$("open").textContent=on?"Open now, until 10 PM":h<OPEN?"Closed now, opens at 6 AM":"Closed now, opens at 6 AM tomorrow";};
+const wanted=()=>Date.parse(`${$("day").value}T${$("time").value||"x"}:00Z`)-NPT;
+// The shop is open 6 AM to 10 PM. Only half hours in between that have not passed can be chosen
+const OPEN=6,CLOSE=22,slots=d=>Array.from({length:(CLOSE-OPEN)*2+1},(_,k)=>`${String(OPEN+(k>>1)).padStart(2,"0")}:${k%2?"30":"00"}`).filter(t=>Date.parse(`${d}T${t}:00Z`)-NPT>Date.now());
+function times(){const was=$("time").value;$("time").textContent="";for(const t of slots($("day").value)){const o=document.createElement("option");o.value=t;o.textContent=clock(t);$("time").append(o);}if([...$("time").options].some(o=>o.value===was))$("time").value=was;}
+$("day").onchange=times;
+function fresh(){const me=$("name").value;$("f").reset();$("name").value=me;paint();status();$("day").textContent="";for(let i=0;i<8;i++){const d=npt(Date.now()+i*864e5).slice(0,10);if(!slots(d).length)continue;const o=document.createElement("option");o.value=d;o.textContent=i===0?"Today":i===1?"Tomorrow":new Date(d+"T00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});$("day").append(o);}
+ const t=[...$("day").options].flatMap(o=>slots(o.value).map(x=>[o.value,x])).find(([d,x])=>Date.parse(`${d}T${x}:00Z`)-NPT>=Date.now()+36e5);$("day").value=t[0];times();$("time").value=t[1];$("later").hidden=true;clear();}   // starts at the first open half hour at least an hour from now
+const clear=()=>{$("say").textContent="";document.querySelectorAll(".bad").forEach(e=>{e.classList.remove("bad");e.removeAttribute("aria-invalid");});};
+$("f").oninput=()=>{clear();$("later").hidden=val("when")!=="later";};
+
+function show(o,sent){view("done");$("num").textContent=o.id;$("name2").textContent=o.name;$("when2").textContent=o.shown;$("what").textContent=o.items;$("due").textContent=o.total?"Total "+rs(o.total):"";
+ $("head").textContent=sent?"Now press send in WhatsApp":"Your last order";scrollTo(0,0);$("head").focus({preventScroll:true});}
+let last=null;
+const keep=o=>{last=o;try{o?localStorage.setItem("pickup",JSON.stringify(o)):localStorage.removeItem("pickup");}catch(e){}};
+const send=o=>{window.lastOrder=o;if(!/[?&]test\b/.test(location.search))location.href=o.url;};
+$("f").onsubmit=e=>{e.preventDefault();if(!cart.size)return go("shop",true);const late=val("when")==="later",miss=late&&!(wanted()>Date.now())?["time","Choose a time that has not passed yet. अर्को समय रोज्नुहोस्।"]:order().length>1400?["note","The comments are too long. Please shorten them. टिप्पणी छोटो बनाउनुहोस्।"]:!one("name")?["name","Write your name. आफ्नो नाम लेख्नुहोस्।"]:null;
+ clear();if(miss&&miss[0]==="time")times();if(miss){const e=$(miss[0]);(miss[0]==="time"?$("later"):e).after($("say"));$("say").textContent=miss[1];e.classList.add("bad");e.setAttribute("aria-invalid","true");e.focus({preventScroll:true});e.scrollIntoView({block:"center"});return;}
+ const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",day=$("day").selectedOptions[0].textContent;
+ const o={id:"KT-"+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>c[b%32]).join(""),name:one("name"),note:one("note"),items:order(),total:sum(),
+  when:late?`${$("day").value} ${$("time").value} (${day}, ${clock($("time").value)})`:"As soon as possible",shown:late?`Coming ${day==="Today"||day==="Tomorrow"?day.toLowerCase():"on "+day} at ${clock($("time").value)}`:"Coming as soon as it is ready",until:(late?wanted():Date.now())+2*864e5};
+ o.text=[`Kapan Traders order ${o.id}`,`When: ${o.when}`,`Name: ${o.name}`,"Items:",o.items,`Total ${rs(o.total)}`,...(o.note?[`Note: ${o.note}`]:[])].join("\n");o.url=`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(o.text)}`;
+
+ // shown first, so the emptied basket does not go back to the shop while WhatsApp opens
+ keep(o);show(o,true);cart.clear();notes.clear();$("news").textContent="";try{localStorage.removeItem("basket");}catch(e){}paint();history.replaceState("","");send(o);};
+$("again").onclick=()=>send(last);
+$("new").onclick=()=>{fresh();shelfAt=0;view("shop");};
+try{const p=JSON.parse(localStorage.getItem("prices"));if(PRICES&&p&&Date.now()-p.at<7*864e5)restock(p.rows);}catch(e){}
+try{for(const [k,q,n] of JSON.parse(localStorage.getItem("basket"))||[])if(part(k)&&q>0){cart.set(k,Math.min(MOST,Math.floor(q)));if(n)notes.set(k,n);}}catch(e){}
+if(history.state==="bill")history.replaceState("","");build();fresh();spy();refresh();try{const o=JSON.parse(localStorage.getItem("pickup"));if(o&&o.until>Date.now()){last=o;show(o,false);}else keep(null);}catch(e){}
+</script></body></html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CBNkoa0sYhXju0/ENfhvPriU79ixRoyZowD9Ugz9Iww='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TEST: Order ahead, Kapan Traders</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--g:#0b6e4f;--gd:#084b37;--tint:#e4f1ec;--ink:#13211c;--soft:#54635c;--line:#c9d3ce;--edge:#7d8d85;--bad:#b42318}
+body{margin:0;background:#f1f5f3;color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--gd);color:#fff;padding:26px 20px 58px}header>div,main{max-width:540px;margin:auto}
+header b{display:block;font-size:15px;font-weight:600;color:#bfe3d4}h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:4px 0 8px;text-wrap:balance}header p{margin:0;color:#dcefe7}
+main{padding:0 14px 130px;margin-top:-36px}h1:focus{outline:0}
+.card{background:#fff;border-radius:18px;padding:18px 16px;margin:0 0 12px;box-shadow:0 1px 3px #0b2a1f1f;border:0;min-width:0}
+.card h2,legend{font-size:18px;font-weight:700;line-height:1.3;margin:0 0 12px;padding:0}legend{float:left;width:100%}legend+*{clear:both}
+i{font-style:normal;font-weight:500;font-size:15px;color:var(--soft);margin-left:7px;display:inline-block}
+label.f{display:block;font-weight:600;font-size:16px;margin:16px 0 6px}label.f:first-of-type{margin-top:0}
+input,select{width:100%;min-height:50px;font:inherit;padding:11px 13px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:inherit}
+input::placeholder{color:#6b7a73;opacity:1}
+.bad{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:12px;touch-action:manipulation}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{position:relative;border:1.5px solid var(--line);border-radius:14px;padding:12px 10px;min-height:74px;cursor:pointer;text-align:center;font-weight:650;line-height:1.25;display:grid;place-content:center;gap:3px}.pick i{margin:0;font-size:14px}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick label:has(:checked){border-color:var(--g);background:var(--tint);color:var(--gd);box-shadow:inset 0 0 0 1px var(--g)}.pick label:has(:focus-visible){outline:3px solid #17607a;outline-offset:2px}
+#later{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#later label.f{margin:0 0 6px}
+#hours{margin:12px 0 0;font-size:15px;color:var(--soft)}#hours i{display:block;margin:0}
+.item{display:flex;gap:8px;margin-bottom:10px;align-items:center}.cell{position:relative;flex:1;min-width:0}.cell input{padding-right:42px;text-overflow:ellipsis}.x{position:absolute;right:0;top:0;width:42px;height:50px;background:none;color:var(--soft);font-size:17px;line-height:1}.x:active{color:var(--bad)}
+.qty{display:flex;align-items:center;flex:none;background:var(--tint);border-radius:12px}.qty button{width:44px;height:50px;background:none;color:var(--gd);font-size:23px;line-height:1}.qty output{min-width:22px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#add{width:100%;min-height:48px;background:#fff;color:var(--g);border:1.5px dashed #6fa892}
+#say{color:var(--bad);font-weight:600;font-size:16px;margin:8px 0 14px}#say:empty{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d9e1dd;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:512px;margin:auto;min-height:54px;background:var(--g);color:#fff;font-size:18px;border-radius:14px}.go:active{background:var(--gd)}
+.bar p{max-width:512px;margin:6px auto 0;text-align:center;font-size:14px;color:var(--soft)}
+.plain{width:100%;min-height:50px;background:none;color:var(--g)}
+#num{font:700 24px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.04em;margin:0}#name2{font-weight:700;margin:8px 0 0}#when2,#what{margin:2px 0 0;color:var(--soft)}#what{white-space:pre-line;overflow-wrap:anywhere;color:var(--ink);margin-top:10px;padding-top:10px;border-top:1px solid #dfe6e2}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}li{counter-increment:n;position:relative;padding:3px 0 16px 44px}li:last-child{padding-bottom:0}li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--gd);font-weight:700;display:grid;place-content:center}li i{display:block;margin:0}
+:focus-visible{outline:3px solid #17607a;outline-offset:2px}
+#test{margin:0;padding:12px 16px;background:#9a3412;color:#fff;font-weight:700;text-align:center;font-size:16px}
+</style></head><body><p id="test" role="note"></p>
+<div id="f0"><header><div><b>Kapan Traders</b><h1>Order ahead, pick up packed</h1><p>We pack it before you come. No waiting in line.<br>पहिले नै अर्डर गर्नुहोस्।</p></div></header>
+<main><form id="f" novalidate>
+<section class="card"><h2 id="wh">What would you like?<i>के चाहियो?</i></h2><div id="list" role="group" aria-labelledby="wh"></div><button id="add" type="button">+ Add another item</button></section>
+<fieldset class="card"><legend>When will you come?<i>कहिले आउनुहुन्छ?</i></legend><div class="pick"><label><input type="radio" name="when" value="now" checked>As soon as it is ready<i>तयार हुनेबित्तिकै</i></label><label><input type="radio" name="when" value="later">At a set time<i>समय रोज्ने</i></label></div>
+<div id="later" hidden><div><label class="f" for="day">Day</label><select id="day"></select></div><div><label class="f" for="time">Time</label><select id="time"></select></div></div><p id="hours">Open 6 AM to 10 PM<i>बिहान ६ देखि राति १० सम्म</i></p></fieldset>
+<section class="card"><h2>Your details<i>तपाईंको विवरण</i></h2><label class="f" for="name">Name<i>नाम</i></label><input id="name" autocomplete="name" maxlength="60"><label class="f" for="note">Note, if any<i>थप कुरा</i></label><input id="note" maxlength="150"></section>
+<p id="say" role="alert"></p>
+<div class="bar"><button id="send" class="go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Send order on WhatsApp</button><p>Then press send in WhatsApp</p></div></form></main></div>
+<div id="done" hidden><header><div><b>Kapan Traders</b><h1 id="head" tabindex="-1">Now press send in WhatsApp</h1><p>Your order counts only after you press send.<br>अब ह्वाट्सएपमा पठाउनुहोस्।</p></div></header>
+<main><section class="card"><p id="num"></p><p id="name2"></p><p id="when2"></p><p id="what"></p></section>
+<section class="card"><h2>What happens next</h2><ol><li>Press send in WhatsApp<i>ह्वाट्सएपमा पठाउनुहोस्</i></li><li>The shop confirms on WhatsApp. The shop then sends you a QR in the same chat<i>पसलले ह्वाट्सएपमा QR पठाउँछ</i></li><li>Show the QR when you come. It works one time<i>आउँदा त्यही QR देखाउनुहोस्</i></li></ol></section>
+<button id="new" class="plain" type="button">Make a new order</button><div class="bar"><button id="again" class="go" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/></svg>Open WhatsApp again</button></div></main></div>
+<script>
+"use strict";
+// The shop's WhatsApp number, with country code and digits only, for example 977 followed by the mobile number. Empty = the customer picks the chat.
+const SHOP_WHATSAPP=(/^#(\d{10,15})$/.exec(location.hash)||[])[1]||"";addEventListener("hashchange",()=>location.reload());
+const $=i=>document.getElementById(i),val=n=>document.querySelector(`[name=${n}]:checked`).value,tidy=t=>t.replace(/\s+/g," ").trim(),one=i=>tidy($(i).value);
+
+// Days and times are the shop's (Nepal, UTC+5:45), wherever the phone is
+const NPT=345*60000,npt=ms=>new Date(ms+NPT).toISOString(),clock=t=>{const [h,m]=t.split(":").map(Number);return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`;};
+// One line per item: a name and how many
+function row(focus){if($("list").children.length>=20)return;const d=document.createElement("div"),c=document.createElement("div"),i=document.createElement("input"),x=document.createElement("button"),q=document.createElement("div"),o=document.createElement("output"),set=v=>{o.value=Math.max(1,Math.min(99,v));};
+ d.className="item";c.className="cell";q.className="qty";x.className="x";x.type="button";x.textContent="✕";i.maxLength=60;i.enterKeyHint="next";set(1);
+ for(const [t,k] of [["−",-1],["+",1]]){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>set(+o.value+k);q.append(b);}
+ q.insertBefore(o,q.lastChild);i.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();const n=d.nextElementSibling;n?n.querySelector("input").focus():i.value.trim()&&row(true);}};
+ x.onclick=()=>{const n=d.nextElementSibling||d.previousElementSibling;if(!n)return;d.remove();clear();number();const f=n.querySelector(".x");(f.hidden?$("add"):f).focus();};
+ c.append(i,x);d.append(c,q);$("list").append(d);number();if(focus)i.focus();}
+// Names each line after its place. The last line left cannot be removed
+function number(){const l=[...$("list").children];l.forEach((d,k)=>{const i=d.querySelector("input"),[x,less,more]=d.querySelectorAll("button"),n=k+1;i.placeholder=["Wai Wai","Sugar 1 kg"][k]||"Item";i.setAttribute("aria-label","Item "+n);x.hidden=l.length<2;x.setAttribute("aria-label","Remove item "+n);x.title="Remove";less.setAttribute("aria-label","Fewer of item "+n);more.setAttribute("aria-label","More of item "+n);});$("add").hidden=l.length>=20;}
+const order=()=>[...$("list").children].map(d=>[tidy(d.querySelector("input").value),d.querySelector("output").value]).filter(x=>x[0]).map(x=>`${x[1]} x ${x[0]}`).join("\n");
+$("add").onclick=()=>row(true);
+const wanted=()=>Date.parse(`${$("day").value}T${$("time").value||"x"}:00Z`)-NPT;
+// The shop is open 6 AM to 10 PM. Only half hours in between that have not passed can be chosen
+const OPEN=6,CLOSE=22,slots=d=>Array.from({length:(CLOSE-OPEN)*2+1},(_,k)=>`${String(OPEN+(k>>1)).padStart(2,"0")}:${k%2?"30":"00"}`).filter(t=>Date.parse(`${d}T${t}:00Z`)-NPT>Date.now());
+function times(){const was=$("time").value;$("time").textContent="";for(const t of slots($("day").value)){const o=document.createElement("option");o.value=t;o.textContent=clock(t);$("time").append(o);}if([...$("time").options].some(o=>o.value===was))$("time").value=was;}
+$("day").onchange=times;
+function fresh(){const me=$("name").value;$("f").reset();$("name").value=me;$("list").textContent="";row();row();$("day").textContent="";for(let i=0;i<8;i++){const d=npt(Date.now()+i*864e5).slice(0,10);if(!slots(d).length)continue;const o=document.createElement("option");o.value=d;o.textContent=i===0?"Today":i===1?"Tomorrow":new Date(d+"T00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});$("day").append(o);}
+ const t=[...$("day").options].flatMap(o=>slots(o.value).map(x=>[o.value,x])).find(([d,x])=>Date.parse(`${d}T${x}:00Z`)-NPT>=Date.now()+36e5);$("day").value=t[0];times();$("time").value=t[1];$("later").hidden=true;clear();}   // starts at the first open half hour at least an hour from now
+const clear=()=>{$("say").textContent="";document.querySelectorAll(".bad").forEach(e=>{e.classList.remove("bad");e.removeAttribute("aria-invalid");});};
+$("f").oninput=()=>{clear();$("later").hidden=val("when")!=="later";};
+
+function show(o,sent){$("f0").hidden=true;$("done").hidden=false;$("num").textContent=o.id;$("name2").textContent=o.name;$("when2").textContent=o.shown;$("what").textContent=o.items;
+ $("head").textContent=sent?"Now press send in WhatsApp":"Your last order";scrollTo(0,0);$("head").focus({preventScroll:true});}
+let last=null;
+const keep=o=>{last=o;try{o?localStorage.setItem("pickup-test",JSON.stringify(o)):localStorage.removeItem("pickup-test");}catch(e){}};
+const send=o=>{window.lastOrder=o;if(!/[?&]test\b/.test(location.search))location.href=o.url;};
+$("f").onsubmit=e=>{e.preventDefault();const late=val("when")==="later",miss=late&&!(wanted()>Date.now())?["time","Choose a time that has not passed yet. अर्को समय रोज्नुहोस्।"]:!order()?["list","Write what you would like to order. के चाहियो लेख्नुहोस्।"]:!one("name")?["name","Write your name. आफ्नो नाम लेख्नुहोस्।"]:null;
+ clear();if(miss&&miss[0]==="time")times();if(miss){const e=miss[0]==="list"?$("list").querySelector("input"):$(miss[0]);(miss[0]==="list"?$("list"):miss[0]==="time"?$("later"):e).after($("say"));$("say").textContent=miss[1];e.classList.add("bad");e.setAttribute("aria-invalid","true");e.focus({preventScroll:true});e.scrollIntoView({block:"center"});return;}
+ const c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",day=$("day").selectedOptions[0].textContent;
+ const o={id:"KT-"+[...crypto.getRandomValues(new Uint8Array(8))].map(b=>c[b%32]).join(""),name:one("name"),note:one("note"),items:order(),
+  when:late?`${$("day").value} ${$("time").value} (${day}, ${clock($("time").value)})`:"As soon as possible",shown:late?`Coming ${day==="Today"||day==="Tomorrow"?day.toLowerCase():"on "+day} at ${clock($("time").value)}`:"Coming as soon as it is ready",until:(late?wanted():Date.now())+2*864e5};
+ o.text=[`Kapan Traders order ${o.id}`,`When: ${o.when}`,`Name: ${o.name}`,"Items:",o.items,...(o.note?[`Note: ${o.note}`]:[])].join("\n");o.url=`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(o.text)}`;
+ keep(o);show(o,true);send(o);};
+$("again").onclick=()=>send(last);
+$("new").onclick=()=>{$("done").hidden=true;$("f0").hidden=false;fresh();scrollTo(0,0);};
+$("test").textContent=SHOP_WHATSAPP?"TEST PAGE. Orders go to +"+SHOP_WHATSAPP+", not to the shop.":"TEST PAGE. This link is not complete, so orders cannot be sent.";$("send").disabled=$("again").disabled=!SHOP_WHATSAPP;
+fresh();try{const o=JSON.parse(localStorage.getItem("pickup-test"));if(o&&o.until>Date.now()){last=o;show(o,false);}else keep(null);}catch(e){}
+</script></body></html>

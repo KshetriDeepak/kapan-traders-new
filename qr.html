@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p4+mRlnr5jY56nQ1JcwggRIclJY/fogPNr+kmbNkjDM='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#084b37"><title>Your pickup QR, Kapan Traders</title><meta property="og:title" content="Your pickup QR, Kapan Traders"><meta property="og:description" content="Open it and show it at the shop.">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:light}
+body{margin:0;background:#084b37;color:#13211c;font:17px/1.45 system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;min-height:100vh;display:grid;place-items:center;padding:16px}
+main{background:#fff;border-radius:22px;max-width:430px;width:100%;padding:8px 18px 22px;text-align:center}canvas{width:100%;height:auto;display:block}
+p{margin:6px 0 0}h1{font-size:24px;line-height:1.2;margin:20px 0 6px}.soft{color:#54635c}button{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:14px;background:#0b6e4f;color:#fff;font:inherit;font-weight:650;cursor:pointer}:focus-visible{outline:3px solid #17607a;outline-offset:2px}
+</style></head><body><main>
+<div id="good" hidden><canvas id="c" width="1080" height="1330" role="img" aria-label="Pickup QR"></canvas><button id="save" type="button">Save the picture</button><p class="soft">Save it or take a screenshot, so you can show it without internet.<br>स्क्रिनसट लिएर राख्नुहोस्।</p></div>
+<div id="bad" hidden><h1>This QR link is not complete</h1><p>Open the link again from WhatsApp, or tell the shop your order number.<br>ह्वाट्सएपबाट लिङ्क फेरि खोल्नुहोस्।</p></div>
+</main><script>"use strict";
+/* QR(text) gives rows of true/false. Text in capitals and digits uses the compact mode, anything else bytes.
+   Error correction level M (about 15% may be dirty or torn). ISO/IEC 18004, versions 1 to 20. */
+const QR=(()=>{
+ const EC=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],NB=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>1){const n=(v/7|0)+2;r-=(25*n-10)*n-55;if(v>6)r-=36;}return r;},data=v=>(raw(v)>>3)-EC[v]*NB[v];
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11d);z^=((y>>>i)&1)*x;}return z;};
+ const gen=d=>{const r=Array(d).fill(0);r[d-1]=1;let k=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],k);if(j+1<d)r[j]^=r[j+1];}k=mul(k,2);}return r;};
+ const rem=(b,g)=>{const r=g.map(()=>0);for(const x of b){const f=x^r.shift();r.push(0);g.forEach((c,i)=>r[i]^=mul(c,f));}return r;};
+ const AN="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+ return text=>{const an=[...text].every(c=>AN.includes(c)),by=an?[...text].map(c=>AN.indexOf(c)):[...new TextEncoder().encode(text)],N=by.length,len=v=>an?(v<10?9:11):(v<10?8:16),size=an?(N>>1)*11+(N&1)*6:N*8;
+  let v=1;while(v<=20&&4+len(v)+size>data(v)*8)v++;if(v>20)throw Error("too long");
+  const bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push((x>>>i)&1);};put(an?2:4,4);put(N,len(v));if(an)for(let i=0;i<N;i+=2)i+1<N?put(by[i]*45+by[i+1],11):put(by[i],6);else by.forEach(b=>put(b,8));const cap=data(v)*8;put(0,Math.min(4,cap-bits.length));put(0,(8-bits.length%8)%8);for(let p=236;bits.length<cap;p^=236^17)put(p,8);
+  const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(""),2));
+  const nb=NB[v],ec=EC[v],tot=raw(v)>>3,ns=nb-tot%nb,sl=tot/nb|0,g=gen(ec),B=[];for(let i=0,k=0;i<nb;i++){const d=cw.slice(k,k+=sl-ec+(i<ns?0:1)),e=rem(d,g);if(i<ns)d.push(0);B.push(d.concat(e));}
+  const out=[];for(let i=0;i<B[0].length;i++)B.forEach((b,j)=>{if(i!==sl-ec||j>=ns)out.push(b[i]);});
+  const n=v*4+17,m=Array.from({length:n},()=>Array(n).fill(false)),f=Array.from({length:n},()=>Array(n).fill(false)),set=(x,y,d)=>{m[y][x]=!!d;f[y][x]=true;};
+  for(let i=0;i<n;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+  for(const [cx,cy] of [[3,3],[n-4,3],[3,n-4]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y)),X=cx+x,Y=cy+y;if(X>=0&&X<n&&Y>=0&&Y<n)set(X,Y,d!==2&&d!==4);}
+  const al=[];if(v>1){const c=(v/7|0)+2,st=Math.ceil((v*4+4)/(c*2-2))*2;al.push(6);for(let p=n-7;al.length<c;p-=st)al.splice(1,0,p);}
+  al.forEach((cx,i)=>al.forEach((cy,j)=>{const L=al.length-1;if((i===0&&j===0)||(i===0&&j===L)||(i===L&&j===0))return;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(cx+x,cy+y,Math.max(Math.abs(x),Math.abs(y))!==1);}));
+  const fmt=k=>{let r=k;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((k<<10)|r)^0x5412,q=i=>(b>>>i)&1;for(let i=0;i<=5;i++)set(8,i,q(i));set(8,7,q(6));set(8,8,q(7));set(7,8,q(8));for(let i=9;i<15;i++)set(14-i,8,q(i));for(let i=0;i<8;i++)set(n-1-i,8,q(i));for(let i=8;i<15;i++)set(8,n-15+i,q(i));set(8,n-8,1);};fmt(0);
+  if(v>6){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1f25);const b=(v<<12)|r;for(let i=0;i<18;i++){const d=(b>>>i)&1,a=n-11+i%3,c=i/3|0;set(a,c,d);set(c,a,d);}}
+  let i=0;for(let r=n-1;r>=1;r-=2){if(r===6)r=5;for(let k=0;k<n;k++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)===0?n-1-k:k;if(!f[y][x]&&i<out.length*8){m[y][x]=((out[i>>3]>>>(7-(i&7)))&1)===1;i++;}}}
+  const M=[(x,y)=>(x+y)%2,(x,y)=>y%2,(x,y)=>x%3,(x,y)=>(x+y)%3,(x,y)=>((x/3|0)+(y/2|0))%2,(x,y)=>x*y%2+x*y%3,(x,y)=>(x*y%2+x*y%3)%2,(x,y)=>((x+y)%2+x*y%3)%2],flip=k=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!f[y][x]&&M[k](x,y)===0)m[y][x]=!m[y][x];};
+  const cost=()=>{let s=0,dark=0;for(const T of [m,m[0].map((_,x)=>m.map(r=>r[x]))])for(const r of T){const t=r.map(Number).join("");for(const q of t.match(/0+|1+/g))if(q.length>4)s+=q.length-2;for(let k=0;k+11<=n;k++){const w=t.substr(k,11);if(w==="10111010000"||w==="00001011101")s+=40;}}
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){dark+=m[y][x];if(x&&y&&m[y][x]===m[y-1][x]&&m[y][x]===m[y][x-1]&&m[y][x]===m[y-1][x-1])s+=3;}return s+Math.floor(Math.abs(dark*20-n*n*10)/(n*n))*10;};
+  let best=0,low=1e9;for(let k=0;k<8;k++){fmt(k);flip(k);const c=cost();if(c<low){low=c;best=k;}flip(k);}fmt(best);flip(best);return m;};
+})();
+
+(()=>{const $=i=>document.getElementById(i),B="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+function show(){const m=/^#((?:KT|WA)-[A-Z0-9]{6,12})\.([\w-]{50,1200})$/.exec(location.hash);let q=null;
+ try{if(m){const b=Uint8Array.from(atob(m[2].replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));let s="KTP1:";for(let i=0;i<b.length;i+=2){const two=i+1<b.length;let v=two?b[i]<<8|b[i+1]:b[i];for(let k=0;k<(two?3:2);k++){s+=B[v%45];v=v/45|0;}}q=QR(s);}}catch(e){}
+ $("good").hidden=!q;$("bad").hidden=!!q;if(!q)return;
+ const c=$("c"),x=c.getContext("2d"),n=q.length,s=Math.floor(960/(n+8)),l=Math.round((1080-n*s)/2),t=170;c.height=t+n*s+230;x.fillStyle="#fff";x.fillRect(0,0,1080,c.height);x.fillStyle="#000";q.forEach((r,y)=>r.forEach((d,i)=>{if(d)x.fillRect(l+i*s,t+y*s,s,s);}));
+ const say=(w,y,f,k)=>{x.font=f+' system-ui,"Noto Sans Devanagari",sans-serif';x.fillStyle=k;x.textAlign="center";x.fillText(w,540,y);};say("Kapan Traders",100,"800 68px","#084b37");say(m[1],t+n*s+110,"700 64px","#13211c");say("Show this at the shop. Works one time.",t+n*s+185,"500 42px","#13211c");
+ $("save").onclick=()=>{const a=document.createElement("a");a.download="kapan-traders-"+m[1]+".png";a.href=c.toDataURL("image/png");a.click();};}
+addEventListener("hashchange",show);show();})();</script></body></html>
